@@ -47,7 +47,14 @@ docker run --rm -p 8080:8080 --name screenshoter screenshoter --metrics --metric
 
 #### linux/arm64 (Apple Silicon)
 
-`google-chrome-stable` is not available for `linux/arm64`, so you should build and run a `linux/amd64`-image:
+`google-chrome-stable` is now available for `linux/arm64` (since Chrome 159, Q2 2026 — see https://blog.google/chromium/bringing-chrome-to-arm64-linux-devices/), so you can build and run a native `linux/arm64`-image:
+
+```shell
+docker build --platform linux/arm64 -t screenshoter .
+docker run --rm -p 8080:8080 --name screenshoter screenshoter --metrics --metrics-collect-default
+```
+
+Older Docker versions or machines without native `linux/arm64` support can still build and run a `linux/amd64`-image (via Rosetta/QEMU emulation):
 
 ```shell
 docker build --platform linux/amd64 -t screenshoter .

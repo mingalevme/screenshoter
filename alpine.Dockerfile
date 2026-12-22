@@ -76,10 +76,11 @@ USER pptruser
 COPY --chown=pptruser:pptruser package*.json ./
 
 # Tell Puppeteer to skip installing Chrome. We'll be using the installed package.
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD true
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
-RUN npm install --unsafe-perm node-gyp && \
-    npm install --only=production
+# node-gyp is a direct production dependency now; npm ci installs deterministically
+# from package-lock.json (and refuses to run if package.json/lock are out of sync)
+RUN npm ci --omit=dev
 
 COPY --chown=pptruser:pptruser . .
 

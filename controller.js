@@ -596,7 +596,13 @@ module.exports = async (browser, req, res, cache, logConsoleErrors = false) => {
             options: waitForXPathOptions,
         });
         try {
-            await page.waitForXPath(waitForXPath, waitForXPathOptions);
+            // page.waitForXPath() has been removed in puppeteer-core v25+,
+            // so use an equivalent implementation based on page.waitForFunction()
+            await page.waitForFunction(
+                (xpath) => document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue !== null,
+                waitForXPathOptions,
+                waitForXPath,
+            );
             logger.debug('XPath has been found: ', {
                 xpath: waitForXPath,
                 options: waitForXPathOptions,
@@ -613,7 +619,7 @@ module.exports = async (browser, req, res, cache, logConsoleErrors = false) => {
                 return;
             } else {
                 logger.info('Non-Fatal error while waiting for xpath: ' + e.message, {
-                    xpath: waitForSelector,
+                    xpath: waitForXPath,
                     options: waitForXPathOptions,
                 });
             }

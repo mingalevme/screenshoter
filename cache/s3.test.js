@@ -1,6 +1,6 @@
 const Readable = require('stream').Readable;
 const {S3Client, GetObjectCommand, PutObjectCommand, HandlerOptions} = require("@aws-sdk/client-s3");
-const {Command} = require("@aws-sdk/smithy-client");
+const {Command} = require("@smithy/smithy-client");
 const {S3Cache} = require("./s3");
 const {streamToString} = require('../stream-to-string');
 
