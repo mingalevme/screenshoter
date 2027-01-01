@@ -334,6 +334,11 @@ module.exports = async (browser, req, res, cache, logConsoleErrors = false) => {
     } catch (e) {
         logger.error(e);
         res.status(400).end('Error while creating a new page: ' + e.message);
+        try {
+            await context.close();
+        } catch (closeError) {
+            logger.error(closeError);
+        }
         return;
     }
 
